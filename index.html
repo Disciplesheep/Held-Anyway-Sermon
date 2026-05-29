@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HELD ANYWAY — Romans 8:18–39</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,700;0,800;1,400;1,600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink:#1a1714; --ink-s:#3d3730; --ink-f:#7a6e65;
+  --cream:#f7f3ee; --cream-d:#ede7de;
+  --gold:#b8923a; --gold-l:#d4aa5a; --rule:#c8b89a;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink-s);font-family:'Lora',Georgia,serif;font-size:19px;line-height:1.6;font-weight:400;}
+strong{font-weight:600;color:var(--ink);}
+em{font-style:italic;}
+/* HEADER */
+#header{position:sticky;top:0;z-index:100;background:var(--ink);border-bottom:1px solid rgba(200,184,154,.15);padding:.5rem 1.4rem;display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;}
+#header-brand{flex-shrink:0;margin-right:.5rem;}
+.h-title{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:var(--cream);letter-spacing:.03em;line-height:1.1;}
+.h-ref{font-family:'Lora',serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);opacity:.8;}
+#header-nav{display:flex;flex-wrap:wrap;gap:.28rem;}
+.h-btn{background:none;border:1px solid rgba(200,184,154,.2);cursor:pointer;padding:.27rem .68rem;font-family:'Lora',serif;font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:rgba(247,243,238,.42);transition:all .15s;white-space:nowrap;}
+.h-btn:hover{color:rgba(247,243,238,.75);border-color:rgba(200,184,154,.45);}
+.h-btn.active{background:rgba(184,146,58,.13);border-color:rgba(184,146,58,.5);color:var(--gold-l);}
+/* MAIN */
+#main{max-width:700px;margin:0 auto;padding:2.2rem 2rem 4rem;}
+.sec{display:none;}.sec.active{display:block;}
+/* TYPOGRAPHY */
+.eyebrow{font-family:'Lora',serif;font-size:.63rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:.55rem;display:flex;align-items:center;gap:.7rem;}
+.eyebrow::after{content:'';flex:1;height:1px;background:var(--rule);opacity:.4;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3.5vw,2.3rem);font-weight:800;line-height:1.08;color:var(--ink);margin-bottom:.2rem;}
+.sec-sub{font-family:'Lora',serif;font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-f);margin-bottom:.15rem;}
+.sec-time{font-family:'Lora',serif;font-size:.7rem;color:var(--ink-f);font-style:italic;margin-bottom:1.3rem;opacity:.7;}
+p{margin-bottom:.75rem;}
+/* BIG IDEA */
+.big-idea{background:var(--ink);padding:1.4rem 1.8rem;margin:1.4rem 0;position:relative;}
+.big-idea::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);}
+.big-idea p{font-family:'Lora',serif;font-size:1.05rem;font-style:italic;color:var(--cream);line-height:1.55;margin:0;}
+.big-idea strong{color:var(--gold-l);font-style:normal;font-weight:600;}
+/* EPIGRAPH */
+.epigraph{border-left:2px solid var(--gold);padding:.9rem 0 .9rem 1.4rem;margin-bottom:1.6rem;background:linear-gradient(to right,rgba(184,146,58,.05),transparent);}
+.epigraph p{font-family:'Lora',serif;font-size:1rem;font-style:italic;color:var(--ink-s);line-height:1.55;margin-bottom:.4rem;}
+.epigraph cite{font-family:'Lora',serif;font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-style:normal;}
+/* SCRIPTURE */
+.scripture{background:var(--cream-d);border-left:3px solid var(--gold);padding:.95rem 1.3rem;margin:1rem 0;font-family:'Lora',serif;font-size:1rem;font-style:italic;color:var(--ink);line-height:1.58;}
+.scripture cite{display:block;margin-top:.4rem;font-family:'Lora',serif;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-style:normal;}
+/* WORD STUDY */
+.word-study{background:var(--ink);padding:1.1rem 1.5rem;margin:1.1rem 0;position:relative;}
+.word-study::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold-l);}
+.ws-word{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--gold-l);letter-spacing:.04em;margin-bottom:.25rem;}
+.ws-greek{font-family:'Lora',serif;font-size:.78rem;font-style:italic;color:rgba(240,237,232,.5);margin-bottom:.35rem;letter-spacing:.04em;}
+.ws-body{font-family:'Lora',serif;font-size:.9rem;color:rgba(240,237,232,.8);line-height:1.6;}
+/* GUIDE QUESTION */
+.guide-q{background:rgba(184,146,58,.08);border:1px solid rgba(184,146,58,.25);padding:.85rem 1.2rem;margin:1rem 0;}
+.guide-q p{font-family:'Lora',serif;font-size:.95rem;font-style:italic;color:var(--ink);margin:0;line-height:1.55;}
+.guide-q p::before{content:'↳ ';color:var(--gold);font-style:normal;font-weight:600;}
+/* PAUSE */
+.pause{display:flex;align-items:center;gap:.7rem;margin:.85rem 0;font-family:'Lora',serif;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#b03030;opacity:.7;font-weight:600;}
+.pause::before,.pause::after{content:'';flex:1;height:1px;background:rgba(176,48,48,.3);}
+/* COLOUR MARKS */
+.slow{color:#b03030;font-weight:600;}
+.tender{color:#2a6496;font-style:italic;}
+.declare{color:#2e7d32;font-weight:700;}
+.gold-word{color:var(--gold);font-weight:600;}
+/* DECLARATIONS */
+.decl{margin:.85rem 0;}
+.decl p{font-family:'Lora',serif;font-size:.97rem;font-style:italic;color:var(--ink-s);margin-bottom:.28rem;padding-left:1.2rem;position:relative;line-height:1.5;}
+.decl p::before{content:'—';position:absolute;left:0;color:var(--gold);font-style:normal;}
+/* ANYWAY */
+.anyway{margin:1.1rem 0;padding:1rem 1.4rem;background:var(--cream-d);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+.anyway p{font-family:'Lora',serif;font-size:.97rem;color:var(--ink-s);margin-bottom:.22rem;line-height:1.5;}
+.anyway p strong{color:var(--gold);}
+/* RHYME */
+.rhyme{margin:1.4rem 0;padding:1.1rem 1.6rem;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);background:linear-gradient(135deg,rgba(184,146,58,.07),transparent);text-align:center;}
+.rhyme p{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--ink);line-height:1.3;font-style:italic;margin:0;}
+/* VERDICT */
+.verdict{text-align:center;padding:1.2rem 1.1rem;margin:.9rem 0;background:linear-gradient(135deg,var(--cream-d),var(--cream));border:1px solid var(--rule);position:relative;}
+.verdict::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:32px;height:2px;background:var(--gold);}
+.verdict .vq{font-family:'Lora',serif;font-size:.97rem;font-style:italic;color:var(--ink-s);margin-bottom:.4rem;line-height:1.5;}
+.verdict .va{font-family:'Lora',serif;font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-f);margin-bottom:.5rem;}
+.verdict .vd{font-family:'Playfair Display',serif;font-size:1.02rem;font-weight:700;color:var(--ink);line-height:1.4;}
+.verdict .vd em{color:var(--gold);font-style:normal;}
+/* SUBPOINTS */
+.sub{border-left:1px solid var(--rule);margin:1.1rem 0;}
+.sub-toggle{display:flex;align-items:flex-start;gap:.6rem;background:none;border:none;cursor:pointer;width:100%;text-align:left;padding:.55rem 1rem;transition:background .15s;}
+.sub-toggle:hover{background:rgba(200,184,154,.07);}
+.sub-toggle.open{background:rgba(200,184,154,.05);}
+.sub-arrow{font-size:.58rem;color:var(--gold);opacity:.7;margin-top:.38rem;flex-shrink:0;transition:transform .2s;display:inline-block;}
+.sub-toggle.open .sub-arrow{transform:rotate(90deg);}
+.sub-label{font-family:'Lora',serif;font-size:.61rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);opacity:.8;margin-bottom:.12rem;}
+.sub-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--ink);line-height:1.25;}
+.sub-body{display:none;padding:.15rem 1rem .85rem 2.1rem;}
+.sub-body.open{display:block;}
+/* CONCLUSION */
+.cline{font-family:'Lora',serif;font-size:1.1rem;font-weight:400;color:var(--ink-s);line-height:1.35;margin-bottom:.2rem;}
+.cline.big{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;color:var(--ink);margin-top:.9rem;line-height:1.1;}
+.closing{font-family:'Lora',serif;font-size:.92rem;font-style:italic;color:var(--ink-f);text-align:center;margin-top:1.6rem;}
+.wordcount{font-family:'Lora',serif;font-size:.67rem;color:var(--ink-f);text-align:center;padding-top:.9rem;opacity:.5;font-style:italic;}
+@media(max-width:600px){#main{padding:1.4rem 1.1rem 3rem;}.rhyme p{font-size:1.05rem;}.h-btn{font-size:.62rem;padding:.24rem .5rem;}}
+@media print{#header{display:none;}#main{padding:1rem;max-width:100%;}.sec{display:block!important;margin-bottom:2rem;}.sub-body{display:block!important;}}
+</style>
+</head>
+<body>
+<div id="header">
+  <div id="header-brand">
+    <div class="h-title">HELD ANYWAY</div>
+    <div class="h-ref">Romans 8:18–39 · ESV</div>
+  </div>
+  <nav id="header-nav">
+    <button class="h-btn active" onclick="show('intro',this)">Introduction</button>
+    <button class="h-btn" onclick="show('point1',this)">I · Glory</button>
+    <button class="h-btn" onclick="show('point2',this)">II · Spirit</button>
+    <button class="h-btn" onclick="show('point3',this)">III · Love</button>
+    <button class="h-btn" onclick="show('conclusion',this)">Conclusion</button>
+  </nav>
+</div>
+<div id="main">
+
+<!-- INTRODUCTION -->
+<div class="sec active" id="intro">
+  <div class="eyebrow">Introduction</div>
+  <div class="sec-title">Before the Text Speaks</div>
+  <div class="sec-time">~1.5 minutes</div>
+  <div class="epigraph">
+    <p>"…neither death nor life, nor angels nor rulers, nor things present nor things to come, nor powers, nor height nor depth, nor anything else in all creation, will be able to separate us from the love of God in Christ Jesus our Lord."</p>
+    <cite>Romans 8:38–39</cite>
+  </div>
+  <p>Before I say anything else — I want to be <span class="slow">honest</span> about what you logged on with tonight.</p>
+  <p>Not the face you put on earlier today. <span class="slow">The real thing. The thing underneath.</span></p>
+  <div class="pause">Pause · 3 seconds</div>
+  <div class="decl">
+    <p>Maybe it is <strong class="slow">fear</strong> — fear the story will not change, fear of another year of the same.</p>
+    <p>Maybe it is <strong class="slow">stress</strong> — every hard decision made alone, every long day with no one waiting at home.</p>
+    <p>Maybe it is <strong class="slow">grief</strong> — a weight that just will not lift.</p>
+  </div>
+  <p><span class="tender">I see you.</span> And I want you to know — the Bible sees you too.</p>
+  <p>Tonight we are going to <span class="gold-word">let the text speak.</span> I am not going to tell you what to feel. I want you to see what Paul actually wrote — and let it land on you directly.</p>
+  <p>We are in Romans chapter 8. Three passages. Three things Paul wants you to see.</p>
+  <div class="big-idea">
+    <p>Because <strong>God's glory outweighs your suffering</strong>, His <strong>Spirit carries your weakness</strong>, and His <strong>love in Christ cannot be broken</strong> — nothing in your life is strong enough to separate you from Him.</p>
+  </div>
+  <p>Let's go to the text. Let's see it for ourselves.</p>
+</div>
+
+<!-- POINT I -->
+<div class="sec" id="point1">
+  <div class="eyebrow">Point I · Romans 8:18–25</div>
+  <div class="sec-title">Glory Outweighs Suffering</div>
+  <div class="sec-sub">What Paul actually says about the weight you carry</div>
+  <div class="sec-time">~2.5 minutes</div>
+  <p>Look at verse 18 with me. Let's read it slowly.</p>
+
+  <div class="sub">
+    <button class="sub-toggle open" onclick="toggleSub(this,'body1a')">
+      <span class="sub-arrow">▶</span>
+      <span><div class="sub-label">Sub-point 1A · Verse 18</div><div class="sub-title">Paul Makes a Calculation — Not a Feeling</div></span>
+    </button>
+    <div class="sub-body open" id="body1a">
+      <div class="scripture">"For I consider that the sufferings of this present time are not worth comparing with the glory that is to be revealed to us."<cite>Romans 8:18</cite></div>
+      <p>The very first word Paul uses is <span class="gold-word">"I consider."</span> Do not pass over that.</p>
+      <div class="word-study">
+        <div class="ws-word">"I CONSIDER" — logizomai</div>
+        <div class="ws-greek">Greek: λογίζομαι (logizomai)</div>
+        <div class="ws-body">This is an accountant's word. A mathematician's word. Paul is not describing a mood or a feeling — he is running a deliberate calculation. He is putting things on a scale and weighing them against each other. This is not blind optimism. This is <em>reasoned conviction.</em></div>
+      </div>
+      <div class="guide-q"><p>So Paul is not saying — just try to feel better. He is saying — let me show you what the numbers actually say. Are you willing to look at the other side of the ledger?</p></div>
+      <p>Now look at what he puts on the first side of the scale: <em>"the sufferings of this present time."</em> Paul does not minimize this. He puts it on the scale honestly.</p>
+      <div class="decl">
+        <p>The loneliness of going through life without a companion — it goes on the scale.</p>
+        <p>Every hard decision made without a partner — it goes on the scale.</p>
+        <p>The long drive home after a day that took everything — it goes on the scale.</p>
+        <p>The grief that just will not lift — it goes on the scale.</p>
+      </div>
+      <p><span class="declare">Paul sees it. He counts it. The weight is real and it is on the scale.</span></p>
+      <div class="pause">Pause · 3 seconds</div>
+      <p>But then he looks at what is on the other side. And his conclusion is — <span class="slow">not worth comparing.</span></p>
+      <div class="word-study">
+        <div class="ws-word">"NOT WORTH COMPARING" — axios</div>
+        <div class="ws-greek">Greek: ἄξιος (axios) — worth, deserving</div>
+        <div class="ws-body">The word means to be of equal weight on the scale. Paul says the suffering and the glory do not even register on the same scale. Not compensated. Not balanced. <em>Not even in the same category of weight.</em></div>
+      </div>
+      <div class="guide-q"><p>This is not Paul saying the pain is small. He is saying the glory on the other side is so incomparably large that the scale cannot hold both at once. What does that tell you about what is coming toward you?</p></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <button class="sub-toggle" onclick="toggleSub(this,'body1b')">
+      <span class="sub-arrow">▶</span>
+      <span><div class="sub-label">Sub-point 1B · Verses 22–23</div><div class="sub-title">The Groaning That Connects You to Everything</div></span>
+    </button>
+    <div class="sub-body" id="body1b">
+      <div class="scripture">"The whole creation has been groaning together in the pains of childbirth until now. And not only the creation, but we ourselves, who have the firstfruits of the Spirit, groan inwardly as we wait eagerly…"<cite>Romans 8:22–23</cite></div>
+      <p>Look at that word — <span class="gold-word">"groaning together."</span></p>
+      <div class="word-study">
+        <div class="ws-word">"GROANING TOGETHER" — sustenazo</div>
+        <div class="ws-greek">Greek: συστενάζω (sustenazo) — sun = together with + stenazo = groan</div>
+        <div class="ws-body">The prefix <em>sun</em> means "together with." Paul is saying creation is not groaning separately from you — it is groaning alongside you, in solidarity with you. Every longing you carry is a longing the whole created world shares.</div>
+      </div>
+      <div class="guide-q"><p>When was the last time your ache felt like something unique to you — like everyone else had it together and you were the only one still waiting? What does it change to know that the whole creation groans with you?</p></div>
+      <p>But look at verse 23 even more carefully. Paul says we have <span class="gold-word">"the firstfruits of the Spirit."</span></p>
+      <div class="word-study">
+        <div class="ws-word">"FIRSTFRUITS" — aparche</div>
+        <div class="ws-greek">Greek: ἀπαρχή (aparche) — first portion, down payment, legal guarantee</div>
+        <div class="ws-body">In the ancient world, firstfruits were not the whole harvest — but they were the proof the harvest was coming. The Spirit you already have is God's down payment on the full glory still to come. You are not waiting with empty hands. The guarantee is already in you.</div>
+      </div>
+      <div class="guide-q"><p>The Spirit inside you tonight is not a small comfort — He is the legal pledge of everything God has promised. What does that mean for the waiting you are in right now?</p></div>
+      <div class="rhyme"><p>"You groan — but you're not alone"</p></div>
+      <div class="pause">Pause · 3 seconds</div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <button class="sub-toggle" onclick="toggleSub(this,'body1c')">
+      <span class="sub-arrow">▶</span>
+      <span><div class="sub-label">Sub-point 1C · Application</div><div class="sub-title">Pick Up the Other Side of the Scale</div></span>
+    </button>
+    <div class="sub-body" id="body1c">
+      <p>Paul calls this <span class="gold-word">hope</span> — but not wishful thinking. Listen to how he defines it in verse 24:</p>
+      <div class="scripture">"For in this hope we were saved. Now hope that is seen is not hope. For who hopes for what he sees? But if we hope for what we do not see, we wait for it with patience."<cite>Romans 8:24–25</cite></div>
+      <p>Hope in Paul's vocabulary is not "maybe." It is <span class="declare">confident expectation of what is already secured.</span> The glory is real. It is coming. The calculation is settled.</p>
+      <div class="rhyme"><p>"The ache you feel is real — but it's not the final seal"</p></div>
+      <div class="anyway">
+        <p>The loneliness is real. <strong>The glory is greater. Anyway.</strong></p>
+        <p>The stress is real. <strong>The glory is greater. Anyway.</strong></p>
+        <p>The hard year is real. <strong>The glory is greater. Anyway.</strong></p>
+      </div>
+      <div class="rhyme"><p>"The pain is true, but the glory breaks through"</p></div>
+      <p><span class="declare">Held anyway — by a glory that outweighs everything on the other side.</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- POINT II -->
+<div class="sec" id="point2">
+  <div class="eyebrow">Point II · Romans 8:26–27</div>
+  <div class="sec-title">Spirit Carries Weakness</div>
+  <div class="sec-sub">What Paul actually says about your worn-out prayer</div>
+  <div class="sec-time">~2.5 minutes</div>
+  <p><span class="tender">This is where the text gets very quiet and very personal. Stay with it.</span></p>
+
+  <div class="sub">
+    <button class="sub-toggle open" onclick="toggleSub(this,'body2a')">
+      <span class="sub-arrow">▶</span>
+      <span><div class="sub-label">Sub-point 2A · Verse 26a</div><div class="sub-title">The Honest Starting Point — We Don't Know How to Pray</div></span>
+    </button>
+    <div class="sub-body open" id="body2a">
+      <div class="scripture">"Likewise the Spirit helps us in our weakness. For we do not know what to pray for as we ought…"<cite>Romans 8:26a</cite></div>
+      <p>Notice the very first word — <span class="gold-word">"Likewise."</span> In Greek that is <em>hosautos</em> — in the same way. Paul is connecting this directly to the groaning of creation in verses 22 and 23. The same groaning. Now the Spirit enters it.</p>
+      <p>Then Paul says something that should stop you: <span class="slow">"We do not know what to pray for as we ought."</span></p>
+      <p>Who is the "we" here? Paul. The apostle. The man who wrote most of the New Testament. He includes himself. This is not a description of immature faith. <span class="declare">This is a description of honest faith.</span></p>
+      <div class="guide-q"><p>Have you ever run out of words in prayer — the same prayer prayed so many times you no longer know what you are asking for? What did you feel about yourself when that happened?</p></div>
+      <div class="decl">
+        <p><span class="tender">I must not be praying right.</span></p>
+        <p><span class="tender">Something must be wrong with my faith.</span></p>
+        <p><span class="tender">I gave everything today and have nothing left for God.</span></p>
+      </div>
+      <div class="pause">Pause · 4 seconds</div>
+      <p><span class="declare">The depletion is real.</span> <span class="slow">And the guilt is a lie.</span> Paul puts the depletion right here in the text — not as a failure, but as the entry point for the Spirit's work.</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <button class="sub-toggle" onclick="toggleSub(this,'body2b')">
+      <span class="sub-arrow">▶</span>
+      <span><div class="sub-label">Sub-point 2B · Verse 26b</div><div class="sub-title">What the Spirit Does at the Point of Your Depletion</div></span>
+    </button>
+    <div class="sub-body" id="body2b">
+      <div class="scripture">"…but the Spirit himself intercedes for us with groanings too deep for words."<cite>Romans 8:26b</cite></div>
+      <p>Now look closely at the word Paul uses for "helps."</p>
+      <div class="word-study">
+        <div class="ws-word">"HELPS" — sunantilambanomai</div>
+        <div class="ws-greek">Greek: συναντιλαμβάνομαι — sun = together + anti = against + lambano = takes hold</div>
+        <div class="ws-body">This is one of the longest words in the New Testament. It is a picture of two people carrying a heavy load together — one on each end. The Spirit does not remove the burden. He takes hold of the other end. Together. Against the weight. This is not passive comfort — it is active, physical-level help.</div>
+      </div>
+      <div class="guide-q"><p>You have been carrying your life — the weight of decisions, loneliness, unanswered prayer — and you may have felt like you were carrying it alone. What does it change to know the Spirit has the other end?</p></div>
+      <p>And then look at this: the Spirit intercedes with <span class="gold-word">"groanings too deep for words."</span></p>
+      <div class="word-study">
+        <div class="ws-word">"TOO DEEP FOR WORDS" — alaletos</div>
+        <div class="ws-greek">Greek: ἀλάλητος (alaletos) — in-expressible, un-utterable</div>
+        <div class="ws-body">This is not weak prayer. This is the deepest prayer possible — prayer so profound it goes beyond language. When you have no words, the Spirit does not replace your silence with polished sentences. He takes your very silence and groans it before the Father. <em>Your worn-out prayer is the Spirit's raw material.</em></div>
+      </div>
+      <div class="rhyme"><p>"When you can't pray, the Spirit finds a way"</p></div>
+      <div class="pause">Pause · 4 seconds</div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <button class="sub-toggle" onclick="toggleSub(this,'body2c')">
+      <span class="sub-arrow">▶</span>
+      <span><div class="sub-label">Sub-point 2C · Verse 27</div><div class="sub-title">The Father Receives Every Single Groan</div></span>
+    </button>
+    <div class="sub-body" id="body2c">
+      <div class="scripture">"And he who searches hearts knows what is the mind of the Spirit, because the Spirit intercedes for the saints according to the will of God."<cite>Romans 8:27</cite></div>
+      <p>Look at that phrase — <span class="gold-word">"he who searches hearts."</span> The Father reads what you cannot even say. He does not need your words to understand your need. He goes straight to the heart.</p>
+      <p>And then Paul says the Spirit prays <span class="gold-word">"according to the will of God."</span></p>
+      <div class="word-study">
+        <div class="ws-word">"ACCORDING TO GOD" — kata theon</div>
+        <div class="ws-greek">Greek: κατὰ θεόν (kata theon) — in alignment with, perfectly fitted to God</div>
+        <div class="ws-body">The Spirit never prays a prayer that misses. He prays in perfect alignment with what God wills. Which means — when the Spirit takes your groaning before the Father, it arrives perfectly formed, fully understood, and perfectly in line with God's purposes for you.</div>
+      </div>
+      <div class="guide-q"><p>Your most broken, wordless prayer — filtered through the Spirit — lands before the Father as a perfect prayer. Does that change how you will pray tonight?</p></div>
+      <div class="anyway">
+        <p>The prayer has gone quiet. <strong>The Spirit intercedes. Anyway.</strong></p>
+        <p>You have nothing left. <strong>The Spirit carries it. Anyway.</strong></p>
+        <p>The words are not there. <strong>The Spirit finds a way. Anyway.</strong></p>
+      </div>
+      <p><span class="declare">Held anyway — by a Spirit who meets you at the end of your words.</span></p>
+      <div class="pause">Pause · 4 seconds</div>
+    </div>
+  </div>
+</div>
+
+<!-- POINT III -->
+<div class="sec" id="point3">
+  <div class="eyebrow">Point III · Romans 8:31–39</div>
+  <div class="sec-title">Love Cannot Be Severed</div>
+  <div class="sec-sub">What Paul actually says about the fear underneath everything</div>
+  <div class="sec-time">~2.5 minutes</div>
+  <p>Now we get to the <span class="slow">deepest fear</span> — the one most people never say out loud.</p>
+  <div class="pause">Pause · 3 seconds</div>
+  <p><span class="slow">Is God actually for me?</span></p>
+  <p>Other people got what they prayed for. Other people's stories moved. <span class="tender">You are still here — same weight, same prayer, same silence.</span></p>
+  <p>Is He for them — and just putting up with me?</p>
+  <div class="pause">Pause · 4 seconds</div>
+  <p>Look at what Paul writes. He answers this question head-on.</p>
+
+  <div class="sub">
+    <button class="sub-toggle open" onclick="toggleSub(this,'body3a')">
+      <span class="sub-arrow">▶</span>
+      <span><div class="sub-label">Sub-point 3A · Verses 31–32</div><div class="sub-title">The Text Says God Is FOR You — Here Is the Proof</div></span>
+    </button>
+    <div class="sub-body open" id="body3a">
+      <div class="scripture">"What then shall we say to these things? If God is for us, who can be against us? He who did not spare his own Son but gave him up for us all — how will he not also with him graciously give us all things?"<cite>Romans 8:31–32</cite></div>
+      <p>Look at verse 31 first. Paul asks: <em>"If God is for us…"</em> The word is <span class="gold-word">hyper.</span></p>
+      <div class="word-study">
+        <div class="ws-word">"FOR US" — hyper hemon</div>
+        <div class="ws-greek">Greek: ὑπὲρ ἡμῶν (hyper hemon) — over us, above us, on our behalf</div>
+        <div class="ws-body">Hyper does not mean merely "on our side" like a supporter in a crowd. It means overhead — positioned above you, covering you, advocating over you. God's posture toward you is not neutral. It is actively, directionally FOR you.</div>
+      </div>
+      <p>Then Paul proves it. Look at verse 32 — <span class="gold-word">"did not spare his own Son."</span></p>
+      <div class="word-study">
+        <div class="ws-word">"DID NOT SPARE" — ouk epheisato</div>
+        <div class="ws-greek">Greek: οὐκ ἐφείσατο — the same word used in Genesis 22:16 (LXX) of Abraham and Isaac</div>
+        <div class="ws-body">When God stopped Abraham from sacrificing Isaac, He said: "You have not spared your son." Paul uses that exact word here — but in reverse. God did to His own Son what He stopped Abraham from doing. He did not hold back. He gave Him over completely — for you.</div>
+      </div>
+      <div class="guide-q"><p>The same God who stopped Abraham's knife did not stop His own hand. He gave His Son. What does that tell you about whether He is withholding good things from you now?</p></div>
+      <div class="rhyme"><p>"The cross was the cost — proof you're not lost"</p></div>
+      <p><span class="declare">He is for you. The cross says so.</span> <span class="slow">And the cross does not lie.</span></p>
+      <div class="pause">Pause · 3 seconds</div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <button class="sub-toggle" onclick="toggleSub(this,'body3b')">
+      <span class="sub-arrow">▶</span>
+      <span><div class="sub-label">Sub-point 3B · Verses 35, 38–39</div><div class="sub-title">Paul's Final Word — Nothing Can Get Between You and the Love</div></span>
+    </button>
+    <div class="sub-body" id="body3b">
+      <div class="scripture">"Who shall separate us from the love of Christ? Shall tribulation, or distress, or persecution, or famine, or nakedness, or danger, or sword?"<cite>Romans 8:35</cite></div>
+      <p>The word Paul uses for "separate" is <span class="gold-word">chorizo.</span></p>
+      <div class="word-study">
+        <div class="ws-word">"SEPARATE" — chorizo</div>
+        <div class="ws-greek">Greek: χωρίζω (chorizo) — to make a space, to create a gap between two things</div>
+        <div class="ws-body">Paul is asking: what can get between you and the love of Christ? What can create a gap? He lists everything that might try. Then he answers his own question in the strongest possible terms.</div>
+      </div>
+      <div class="scripture">"For I am sure that neither death nor life, nor angels nor rulers, nor things present nor things to come, nor powers, nor height nor depth, nor anything else in all creation, will be able to separate us from the love of God in Christ Jesus our Lord."<cite>Romans 8:38–39</cite></div>
+      <p>Look at how Paul begins: <span class="gold-word">"I am sure."</span></p>
+      <div class="word-study">
+        <div class="ws-word">"I AM SURE" — pepeismai</div>
+        <div class="ws-greek">Greek: πέπεισμαι (pepeismai) — perfect tense passive: I was persuaded and I remain persuaded</div>
+        <div class="ws-body">The perfect tense in Greek means a past action with a permanent present result. Paul is not saying "I think so" or "I hope so." He is saying: I was convinced of this, and I am still convinced, and I will remain convinced. This is settled. Irreversible. Not mood-dependent.</div>
+      </div>
+      <p>And then look at the list Paul builds. He covers <span class="gold-word">every possible category</span> of threat:</p>
+      <div class="decl">
+        <p><em>Death and life</em> — the two ultimate states of human existence. Neither can reach the love.</p>
+        <p><em>Angels and rulers</em> — spiritual powers, seen and unseen. None can reach the love.</p>
+        <p><em>Things present and things to come</em> — every circumstance, including yours tonight, including what comes after tonight.</p>
+        <p><em>Height and depth</em> — the full span of created space. Nowhere in creation is outside this love.</p>
+        <p><em>Anything else in all creation</em> — Paul closes every remaining door. There is no category left.</p>
+      </div>
+      <div class="guide-q"><p>Where does your singleness, your grief, your stress, your unanswered prayer, your hard year fall in this list? Is there a category Paul left out?</p></div>
+      <div class="pause">Pause · 5 seconds · let them sit with the answer</div>
+
+      <div class="verdict">
+        <div class="vq">Does your fear fall under <em>"things present"</em> and <em>"things to come"</em>?</div>
+        <div class="va">Yes. It does.</div>
+        <div class="vd">Then hear it: <em>It cannot separate you.</em></div>
+      </div>
+      <div class="verdict">
+        <div class="vq">Does your stress — every hard decision carried alone — fall under <em>"things present"</em>?</div>
+        <div class="va">Yes. It does.</div>
+        <div class="vd">Then hear it: <em>It cannot separate you.</em></div>
+      </div>
+      <div class="verdict">
+        <div class="vq">Does your singleness — in every form, in every season — fall under <em>"anything else in all creation"</em>?</div>
+        <div class="va">Yes. It does.</div>
+        <div class="vd">Then hear it: <em>It cannot separate you.</em></div>
+      </div>
+
+      <div class="pause">Pause · 5 seconds</div>
+      <div class="anyway">
+        <p>The loneliness is real. <strong>The love holds. Anyway.</strong></p>
+        <p>The fear is real. <strong>The love holds. Anyway.</strong></p>
+        <p>The prayer is still unanswered. <strong>The love holds. Anyway.</strong></p>
+        <p>The story has not changed. <strong>The love holds. Anyway.</strong></p>
+      </div>
+      <div class="rhyme"><p>"Nothing you face can erase His grace"</p></div>
+      <p style="font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:800;color:var(--ink);text-align:center;margin:1rem 0 .3rem;">Nothing.</p>
+      <div class="pause">Pause · 5 seconds</div>
+      <p><span class="tender">Paul does not qualify that word. I will not either.</span></p>
+      <p><span class="declare">Held anyway — by a love that nothing in all creation can reach.</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- CONCLUSION -->
+<div class="sec" id="conclusion">
+  <div class="eyebrow">Conclusion</div>
+  <div class="sec-title">The Person</div>
+  <div class="sec-time">~1 minute</div>
+  <p>Tomorrow looks different for everyone watching or listening tonight.</p>
+  <p><span class="tender">Some go back to work. Some go home to a child to raise alone. Some go back to a day with no fixed shape. Some go back to grief that has not lifted.</span></p>
+  <p>I am not going to promise any of that will change. What I will do — what Paul does — is point you to <span class="gold-word">one Person.</span></p>
+  <p style="font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic;color:var(--ink);text-align:center;margin:1.2rem 0;">The love of God in Christ Jesus our Lord.</p>
+  <p>Not a feeling. Not a good idea. <span class="declare">A Person who went to a cross for you.</span> Who held nothing back. Whose Spirit is praying for you <span class="gold-word">right now</span> — through every worn-out prayer, every silent drive home, every hard year. Who is preparing a glory so big, so far beyond what we can see, that every fear, every loss, every heavy thing you carry —</p>
+  <p style="font-family:'Lora',serif;font-size:1rem;font-style:italic;text-align:center;color:var(--ink-s);margin:.8rem 0;"><span class="slow"><em>is not worth comparing.</em></span></p>
+  <div class="pause">Pause · 4 seconds</div>
+  <div class="cline"><span class="tender">You are not forgotten — not by God, not on any day.</span></div>
+  <div class="pause" style="margin:.2rem 0;">Pause · 2 seconds</div>
+  <div class="cline"><span class="tender">You are not incomplete — not before Him.</span></div>
+  <div class="pause" style="margin:.2rem 0;">Pause · 2 seconds</div>
+  <div class="cline"><span class="tender">You are not in a waiting room.</span></div>
+  <div class="pause" style="margin:.2rem 0;">Pause · 3 seconds</div>
+  <div class="cline big"><span class="declare">You are held anyway.</span></div>
+  <div class="pause">Pause · 5 seconds · final resting place</div>
+  <div class="anyway" style="text-align:center;">
+    <p>By a glory that outweighs your suffering. <strong>Anyway.</strong></p>
+    <p>By a Spirit who carries your weakness. <strong>Anyway.</strong></p>
+    <p>By a love that nothing in all creation can reach. <strong>Anyway.</strong></p>
+  </div>
+  <div class="closing">Let's pray.</div>
+  <div class="wordcount">~1,600 words · 10–11 minutes including all pauses</div>
+</div>
+
+</div>
+<script>
+function show(id,btn){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.h-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function toggleSub(btn,bodyId){const body=document.getElementById(bodyId);if(!body)return;const open=body.classList.toggle('open');btn.classList.toggle('open',open);}
+</script>
+</body>
+</html>
